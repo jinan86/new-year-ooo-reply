@@ -18,6 +18,8 @@ def validate(entry=ENTRY):
         raise ValueError("entry must be a string")
     if not entry.strip():
         raise ValueError("entry must not be only whitespace")
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not 1 <= len(entry) <= 280:
         raise ValueError(f"entry must be 1-280 characters, got {len(entry)}")
     if "\n" in entry or "\r" in entry:
